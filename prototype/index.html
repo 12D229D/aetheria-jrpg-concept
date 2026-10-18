@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aetheria: Resonance of the Shattered Tide — Prototipo de Combate</title>
+  <meta name="description" content="Prototipo jugable del sistema de combate Sincronía Cinética de Aetheria: APM por impacto y parry, dilatación temporal al 5%, frecuencias Hz e Inversión Gravitatoria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">AETHERIA <span>· Sincronía Cinética</span></h1>
+    <div class="wave" id="wave-label">Oleada 1 / 5</div>
+    <div class="loot" id="loot-label">◆ 0 cristales</div>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="1280" height="720" aria-label="Arena de combate"></canvas>
+
+    <!-- HUD: party -->
+    <section class="party" id="party-hud" aria-label="Estado del grupo"></section>
+
+    <!-- HUD: APM + banda -->
+    <section class="combat-hud" aria-label="Recursos tácticos">
+      <div class="apm">
+        <div class="apm-label">APM · Presión Armónica</div>
+        <div class="apm-bar"><div class="apm-fill" id="apm-fill"></div>
+          <i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
+      </div>
+      <div class="bands" id="band-selector">
+        <button id="band-0" class="band b0" data-band="0">Sub-Grave</button>
+        <button id="band-1" class="band b1" data-band="1">Armónica</button>
+        <button id="band-2" class="band b2" data-band="2">Ultrasónica</button>
+      </div>
+      <div class="synergy" id="synergy-label"></div>
+    </section>
+
+    <!-- Dial táctico -->
+    <section class="dial hidden" id="dial" aria-label="Dial táctico">
+      <div class="dial-title">DIAL TÁCTICO · Tiempo al 5%</div>
+      <div class="dial-grid" id="dial-grid"></div>
+      <div class="dial-hint">1-4 o clic · <kbd>Espacio</kbd> cerrar</div>
+    </section>
+
+    <!-- Pantallas -->
+    <section class="screen" id="screen-start">
+      <div class="card">
+        <p class="eyebrow">Prototipo vertical · v0.1</p>
+        <h2>Resonance of the Shattered Tide</h2>
+        <p class="lead">Sintoniza tu Bifurcador con la frecuencia del enemigo, encadena impactos y parrys para cargar el APM y provoca la <b>Inversión Gravitatoria</b>.</p>
+        <ul class="controls">
+          <li><kbd>WASD</kbd> mover · <kbd>Ratón</kbd> apuntar</li>
+          <li><kbd>Clic izq</kbd>/<kbd>J</kbd> atacar · <kbd>Clic der</kbd>/<kbd>K</kbd> parry</li>
+          <li><kbd>Shift</kbd> evasión · <kbd>Q</kbd>/<kbd>E</kbd> cambiar banda</li>
+          <li><kbd>Espacio</kbd> Dial táctico (slomo 5%) · <kbd>P</kbd> pausa</li>
+        </ul>
+        <button class="cta" id="btn-start">Iniciar Sincronía</button>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="screen-tuning">
+      <div class="card wide">
+        <p class="eyebrow">Taller · Matrices Diapasón</p>
+        <h2>Elige un Cristal de Torsión</h2>
+        <p class="lead">3 cristales de la misma banda desatan un <b>Acorde Sinfónico</b> para todo el grupo.</p>
+        <div class="slots" id="tuning-slots"></div>
+        <div class="crystals" id="tuning-choices"></div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="screen-end">
+      <div class="card">
+        <p class="eyebrow" id="end-eyebrow">Fin de la sincronía</p>
+        <h2 id="end-title">El Silencio prevalece</h2>
+        <p class="lead" id="end-text"></p>
+        <button class="cta" id="btn-restart">Reintentar</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <footer class="foot">IP original · Código MIT · Fuentes Cinzel &amp; Outfit (OFL) · Audio sintetizado en tiempo real</footer>
+
+  <script src="src/data.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
